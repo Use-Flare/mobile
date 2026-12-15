@@ -1,0 +1,3 @@
+# Налаштування мобільного додатку Kvit
+APP_ENV=development
+API_URL=http://localhost:8000/api
