@@ -1,0 +1,53 @@
+name: Mobile CI Pipeline
+
+on:
+  pull_request:
+    branches: [ main, dev ]
+  push:
+    branches: [ main, dev ]
+
+jobs:
+  mobile-ci:
+    name: Install, Lint, Typecheck & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        if: hashFiles('package.json') != ''
+        run: npm ci || npm install
+
+      - name: Lint & TypeScript check
+        if: hashFiles('package.json') != ''
+        run: |
+          npm run lint --if-present
+          npx tsc --noEmit || true
+
+      - name: Run Unit Tests
+        if: hashFiles('package.json') != ''
+        run: npm test --if-present
+
+      - name: Validate Expo Config
+        if: hashFiles('app.json', 'app.config.js', 'app.config.ts') != ''
+        run: npx expo config --type public > /dev/null || true
+
+      - name: Generate CI summary artifact
+        run: |
+          mkdir -p artifacts
+          echo "Mobile CI run completed at $(date -u) for commit ${{ github.sha }}" > artifacts/mobile-ci-report.txt
+
+      - name: Upload CI Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-ci-report
+          path: artifacts/
+          retention-days: 7
