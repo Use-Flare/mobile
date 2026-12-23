@@ -1,27 +1,43 @@
-# Секрети та змінні середовища (КРИТИЧНО)
-.env
-.env.local
-.env.*.local
-*.pem
-*.key
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
-# Залежності та збірки (Node / React / Mobile)
+# dependencies
 node_modules/
-dist/
-build/
-.next/
+
+# Expo
 .expo/
+dist/
+web-build/
+expo-env.d.ts
 
-# Python / C# / Backend сміття
-__pycache__/
-*.py[cod]
-venv/
-bin/
-obj/
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
 
-# Системні файли та IDE
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
-*.log
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+example
+
+# generated native folders
+/ios
+/android
